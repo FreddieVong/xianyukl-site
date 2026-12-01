@@ -10,20 +10,20 @@
   </script>
   <script id="poster-preload">(function(){var m={},t=new Date(Date.now()+2*36e5).toISOString().slice(0,10),s=m[t];if(!s){var k=Object.keys(m).filter(function(d){return d>t;})[0];s=k&&m[k];}if(s){var l=document.createElement("link");l.rel="preload";l.as="image";l.setAttribute("fetchpriority","high");l.setAttribute("imagesrcset","assets/lineup/"+s+"-540.webp 540w, assets/lineup/"+s+"-1024.webp 1024w");l.setAttribute("imagesizes","(min-width:900px) 440px, 92vw");document.head.appendChild(l);}})();</script>
   <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="Xianyu 咸鱼酒馆: Mandopop live music bar at Union Tower, Taman Desa KL. Open 6:30pm–2:30am daily, live from 9:30pm, strictly 18+. WhatsApp +60 12-652 2885.">
+  <meta name="description" content="Xianyu 咸鱼酒馆: Mandopop live music bar at Union Tower, Taman Desa KL. Open 5pm–2am daily, live from 9:30pm, strictly 18+. WhatsApp +60 12-652 2885.">
   <meta property="og:site_name" content="Xianyu 咸鱼酒馆">
   <meta property="og:title" content="Xianyu 咸鱼酒馆 · Live Music Bar in Taman Desa KL">
-  <meta property="og:description" content="Live music from 9:30pm at Union Tower, Taman Desa KL. Daily 6:30pm–2:30am, strictly 18+. WhatsApp +60 12-652 2885 to book.">
+  <meta property="og:description" content="Live music from 9:30pm at Union Tower, Taman Desa KL. Daily 5pm–2am, strictly 18+. WhatsApp +60 12-652 2885 to book.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://xianyukl.com/">
   <meta property="og:image" content="https://xianyukl.com/assets/og-card.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Xianyu 咸鱼酒馆 · live music bar, Union Tower, Taman Desa KL · daily 6:30pm–2:30am · live from 9:30pm">
+  <meta property="og:image:alt" content="Xianyu 咸鱼酒馆 · live music bar, Union Tower, Taman Desa KL · daily 5pm–2am · live from 9:30pm">
   <meta property="og:locale" content="en_MY">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Xianyu 咸鱼酒馆 · Live Music Bar in Taman Desa KL">
-  <meta name="twitter:description" content="Live music from 9:30pm at Union Tower, Taman Desa KL. Daily 6:30pm–2:30am, strictly 18+. WhatsApp +60 12-652 2885 to book.">
+  <meta name="twitter:description" content="Live music from 9:30pm at Union Tower, Taman Desa KL. Daily 5pm–2am, strictly 18+. WhatsApp +60 12-652 2885 to book.">
   <meta name="twitter:image" content="https://xianyukl.com/assets/og-card.jpg">
   <link rel="canonical" href="https://xianyukl.com/">
   <link rel="alternate" hreflang="en" href="https://xianyukl.com/">
@@ -224,10 +224,10 @@ h2.sec-label{line-height:1.5;letter-spacing:0;margin-top:0}
     "@id": "https://xianyukl.com/#venue",
     "name": "Xianyu 咸鱼酒馆",
     "alternateName": ["咸鱼酒馆", "咸鱼", "Xianyu", "Xian Yu KL"],
-    "description": "Laid-back Mandopop live music bar at Union Tower, Taman Desa, Kuala Lumpur. Open daily 6:30pm–2:30am; live band every night 9:30pm–12:45am; kitchen till 1am. Strictly 18+ at all hours.",
+    "description": "Laid-back Mandopop live music bar at Union Tower, Taman Desa, Kuala Lumpur. Open daily 5pm–2am; live band every night 9:30pm–12:45am; kitchen till 1am. Strictly 18+ at all hours.",
     "amenityFeature": [
       { "@type": "LocationFeatureSpecification", "name": "Live music nightly 9:30pm–12:45am", "value": true },
-      { "@type": "LocationFeatureSpecification", "name": "Happy hour before 8:30pm, Sunday to Thursday", "value": true },
+      { "@type": "LocationFeatureSpecification", "name": "Early Bird and happy hour every day except public-holiday eves", "value": true },
       { "@type": "LocationFeatureSpecification", "name": "Kitchen open till 1am", "value": true },
       { "@type": "LocationFeatureSpecification", "name": "Parking outside plus an indoor car park", "value": true },
       { "@type": "LocationFeatureSpecification", "name": "Bottle keeping (spirits 60 days, beer 30 days)", "value": true }
@@ -252,13 +252,13 @@ h2.sec-label{line-height:1.5;letter-spacing:0;margin-top:0}
       "latitude": 3.1069553,
       "longitude": 101.6936032
     },
-    "openingHours": "Mo-Su 18:30-02:30",
+    "openingHours": "Mo-Su 17:00-02:00",
     "openingHoursSpecification": [
       {
         "@type": "OpeningHoursSpecification",
         "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-        "opens": "18:30",
-        "closes": "02:30"
+        "opens": "17:00",
+        "closes": "02:00"
       }
     ],
     "servesCuisine": [
@@ -352,7 +352,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
       // The week comes from the app, where staff upload each poster; the nights written into the
       // page above are only used when the app has none or can't be reached.
       (function () {
-        var CFG = {"api": "https://play.xianyukl.com/api/lineup/this-week", "wa": "60126522885", "hi": "Hi Xianyu", "hiZh": "你好 咸鱼酒馆", "open": "18:30", "close": "02:30", "area": "Taman Desa KL", "areaZh": "Taman Desa", "time": "9:30pm", "start": "21:30", "end": "00:45", "base": "https://xianyukl.com/", "what": "Mandopop band", "whatZh": "华语乐队", "short": "Taman Desa KL", "shortZh": "Taman Desa", "venue": "Xianyu 咸鱼酒馆", "place": {"@type": "Place", "name": "Xianyu 咸鱼酒馆", "address": {"@type": "PostalAddress", "streetAddress": "Unit A-G-03, Union Tower, Jalan Desa Bakti, Taman Desa", "addressLocality": "Kuala Lumpur", "addressRegion": "Kuala Lumpur", "postalCode": "58000", "addressCountry": "MY"}}};
+        var CFG = {"api": "https://play.xianyukl.com/api/lineup/this-week", "wa": "60126522885", "hi": "Hi Xianyu", "hiZh": "你好 咸鱼酒馆", "open": "17:00", "close": "02:00", "area": "Taman Desa KL", "areaZh": "Taman Desa", "time": "9:30pm", "start": "21:30", "end": "00:45", "base": "https://xianyukl.com/", "what": "Mandopop band", "whatZh": "华语乐队", "short": "Taman Desa KL", "shortZh": "Taman Desa", "venue": "Xianyu 咸鱼酒馆", "place": {"@type": "Place", "name": "Xianyu 咸鱼酒馆", "address": {"@type": "PostalAddress", "streetAddress": "Unit A-G-03, Union Tower, Jalan Desa Bakti, Taman Desa", "addressLocality": "Kuala Lumpur", "addressRegion": "Kuala Lumpur", "postalCode": "58000", "addressCountry": "MY"}}};
         var strip = document.getElementById("strip"), days = document.getElementById("days"), sec = document.getElementById("week");
         if (!strip || !days || !sec) return;
         var when = document.getElementById("who-when"), head = document.getElementById("who-names");
@@ -645,7 +645,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 
           <div class="menu-text sr-only" id="menu-text">
           <h3>The menu, in text <span lang="zh">菜单文字版</span></h3>
-          <p>Prices in RM, before 10% service charge and 8% SST. Copied from the November 2026 menu; if anything differs, the menu pages are the latest. Non-halal: the menu has pork and alcohol.</p>
+          <p>Prices in RM, before 10% service charge and 8% SST. Copied from the December 2026 menu; if anything differs, the menu pages are the latest. Non-halal: the menu has pork and alcohol.</p>
 
           <details>
             <summary>Rice <span lang="zh">饭</span></summary>
@@ -691,13 +691,13 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 
           <details>
             <summary>Beer and happy hour <span lang="zh">啤酒 · 欢乐时光</span></summary>
-            <p class="sub">Happy hour before 8:30pm, Sunday to Thursday only: buckets (5 bottles) buy 1 free 1; Guinness 10 glasses for RM175. Can’t finish? We keep beer for 30 days.</p>
+            <p class="sub">Early Bird and happy hour every day, except public-holiday eves. Early Bird, 5pm to 6:59pm: Tiger bucket buy 1 free 1; Guinness 10 glasses RM175. Happy hour, 7pm to 8:29pm: Tiger bucket buy 2 free 1; Guinness 10 glasses RM195. Tiger bucket only, not Tiger Crystal or Heineken. Can’t finish? We keep beer for 30 days.</p>
             <ul>
               <li><span>Tiger Crystal bucket (5 bottles) <small>3 buckets 318</small></span><span class="p">118</span></li>
               <li><span>Tiger bucket (5 bottles) <small>3 buckets 338</small></span><span class="p">128</span></li>
               <li><span>Heineken bucket (5 bottles) <small>3 buckets 368</small></span><span class="p">138</span></li>
-              <li><span>Guinness, per glass <small>10 glasses 235</small></span><span class="p">32</span></li>
-              <li><span>Tiger carton, 24 × 330ml</span><span class="p">478</span></li>
+              <li><span>Guinness, per glass <small>10 glasses 235</small></span><span class="p">35</span></li>
+              <li><span>Tiger carton, 24 × 330ml</span><span class="p">488</span></li>
               <li><span>Heineken carton, 24 × 330ml</span><span class="p">558</span></li>
             </ul>
           </details>
@@ -707,7 +707,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
             <ul>
               <li><span>鲨B <small>alcohol-free 55</small></span><span class="p">65</span></li>
               <li><span>好运咸鱼</span><span class="p">45</span></li>
-              <li><span>躺平 <small>alcohol-free 35</small></span><span class="p">45</span></li>
+              <li><span>躺苹 <small>alcohol-free 35</small></span><span class="p">45</span></li>
               <li><span>杨枝甘露 <small>alcohol-free 35</small></span><span class="p">45</span></li>
               <li><span>O椰 <small>alcohol-free 35</small></span><span class="p">45</span></li>
               <li><span>遇见 <small>alcohol-free 25</small></span><span class="p">35</span></li>
@@ -727,7 +727,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
             <ul>
               <li><span>Bayberry 杨梅无尽</span><span class="p">228</span></li>
               <li><span>Lychee 多肉荔枝</span><span class="p">178</span></li>
-              <li><span>Grape 葡萄通通</span><span class="p">168</span></li>
+              <li><span>Grape 葡葡通通</span><span class="p">168</span></li>
               <li><span>Orange 橙意满满</span><span class="p">128</span></li>
               <li><span>Pineapple 行运旺来</span><span class="p">128</span></li>
             </ul>
@@ -756,10 +756,10 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
               <li><span>The Macallan 12 <small>2 for 1,588</small></span><span class="p">888</span></li>
               <li><span>Hennessy VSOP <small>2 for 1,150</small></span><span class="p">638</span></li>
               <li><span>Johnnie Walker Gold Label Reserve <small>2 for 1,150</small></span><span class="p">638</span></li>
-              <li><span>The Singleton 15 <small>this month: 588, the price of the 12</small></span><span class="p">738</span></li>
+              <li><span>The Singleton 15 <small>2 for 1,300</small></span><span class="p">738</span></li>
               <li><span>The Singleton 12 <small>2 for 1,000</small></span><span class="p">588</span></li>
               <li><span>Moët &amp; Chandon <small>2 for 1,000 · 6 for 2,800</small></span><span class="p">568</span></li>
-              <li><span>Roku gin <small>2 for 770</small></span><span class="p">428</span></li>
+              <li><span>Roku gin <small>388 before 8:30pm · 2 for 850</small></span><span class="p">468</span></li>
               <li><span>Carlo Meroni Vendemmia (Italy)</span><span class="p">570</span></li>
               <li><span>Chianti Classico (Italy)</span><span class="p">450</span></li>
               <li><span>Don Antonio Primitivo (Italy)</span><span class="p">360</span></li>
@@ -772,11 +772,12 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
       <div class="sec lower">
         <div class="deals">
         <div class="hh">
-          <h3><span class="i-en">Before 8:30pm</span><span class="i-zh" lang="zh">晚上8点半前</span></h3>
+          <h3><span class="i-en">Early Bird and happy hour</span><span class="i-zh" lang="zh">Early Bird 与欢乐时光</span></h3>
           <ul>
-            <li><span class="i-en"><b>Sunday to Thursday</b> · not on public-holiday eves</span><span class="i-zh" lang="zh"><b>周日至周四</b> · 公共假期前夕除外</span></li>
-            <li><span class="i-en"><b>Beer bucket</b> buy 1 free 1</span><span class="i-zh" lang="zh"><b>啤酒桶</b> 买一送一</span></li>
-            <li><span class="i-en"><b>Guinness, 10 glasses</b> RM175</span><span class="i-zh" lang="zh"><b>健力士，10杯</b> RM175</span></li>
+            <li><span class="i-en"><b>Every day</b>, not on public-holiday eves</span><span class="i-zh" lang="zh"><b>每天都有</b>，公共假期前夕除外</span></li>
+            <li><span class="i-en"><b>Early Bird 5pm–6:59pm:</b> Tiger bucket buy 1 free 1; Guinness 10 glasses RM175</span><span class="i-zh" lang="zh"><b>Early Bird 5pm–6:59pm：</b>Tiger 啤酒桶买一送一；健力士 10 杯 RM175</span></li>
+            <li><span class="i-en"><b>Happy hour 7pm–8:29pm:</b> Tiger bucket buy 2 free 1; Guinness 10 glasses RM195</span><span class="i-zh" lang="zh"><b>Happy hour 7pm–8:29pm：</b>Tiger 啤酒桶买二送一；健力士 10 杯 RM195</span></li>
+            <li><span class="i-en">Tiger bucket only, not Tiger Crystal or Heineken</span><span class="i-zh" lang="zh">只限 Tiger 啤酒桶，不包括 Tiger Crystal 和 Heineken</span></li>
           </ul>
         </div>
         <section class="hh bday" id="birthday" aria-labelledby="bday-h">
@@ -806,7 +807,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
           <p class="addr">Unit A-G-03, Union Tower, Jalan Desa Bakti, Taman Desa, 58000 Kuala Lumpur<span><span class="i-en">On Grab or Waze, search “Xian Yu KL”.</span><span class="i-zh" lang="zh">在 Grab 或 Waze 搜索 “Xian Yu KL”。</span></span></p>
           <div class="go"><a class="btn" href="https://maps.app.goo.gl/R8NTbLVmtterrdzh8" target="_blank" rel="noopener">Google Maps</a><a class="btn btn-line" href="https://waze.com/ul?q=Xian%20Yu%20KL" target="_blank" rel="noopener">Waze</a></div>
           <ul class="facts">
-            <li><span class="k"><span class="i-en">Hours</span><span class="i-zh" lang="zh">营业时间</span></span><span><span class="i-en">6:30pm to 2:30am, every day</span><span class="i-zh" lang="zh">每天晚上6点半至凌晨2点半</span></span></li>
+            <li><span class="k"><span class="i-en">Hours</span><span class="i-zh" lang="zh">营业时间</span></span><span><span class="i-en">5pm to 2am, every day</span><span class="i-zh" lang="zh">每天下午5点至凌晨2点</span></span></li>
             <li><span class="k"><span class="i-en">Call</span><span class="i-zh" lang="zh">电话</span></span><span><a href="tel:+60126522885">+60 12-652 2885</a> · <span class="i-en">call or WhatsApp</span><span class="i-zh" lang="zh">电话或 WhatsApp</span></span></li>
             <li><span class="k">Google</span><span>4.8 ★ · <a href="https://www.google.com/search?q=Xianyu+%E5%92%B8%E9%B1%BC%E9%85%92%E9%A6%86&amp;ludocid=4177750025469283791#lrd=0x31cc4b0013cd4911:0x39fa59837479cdcf,1" target="_blank" rel="noopener"><span class="i-en">read the reviews</span><span class="i-zh" lang="zh">看评价</span></a></span></li>
             <li><span class="k"><span class="i-en">Parking</span><span class="i-zh" lang="zh">停车</span></span><span><span class="i-en">Plenty of spaces outside, plus an indoor car park.</span><span class="i-zh" lang="zh">门外有大量停车位，另有室内停车场。</span></span></li>
