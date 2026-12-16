@@ -32,7 +32,7 @@ for n in week.get("nights", []):
     im = Image.open(io.BytesIO(get(n["posterUrl"]))).convert("RGB")
     for w in (540, 1024):
         r = im if im.width <= w else im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
-        r.save(out / f"{stem}-{w}.webp", "WEBP", quality=82, method=6); r.save(out / f"{stem}-{w}.jpg", "JPEG", quality=82, optimize=True, progressive=True)
+        r.save(out / f"{stem}-{w}.webp", "WEBP", quality=68, method=6); r.save(out / f"{stem}-{w}.jpg", "JPEG", quality=82, optimize=True, progressive=True)
         keep |= {f"{stem}-{w}.webp", f"{stem}-{w}.jpg"}
     H = round(im.height * 1024 / im.width) if im.width > 1024 else im.height; W = min(im.width, 1024)
     names = (n.get("names") or "").replace('"', "&quot;"); alt = f"Poster, {WDN[d.weekday()]} {d.day} {MON[d.month-1]}" + (f": {names}" if names else "")

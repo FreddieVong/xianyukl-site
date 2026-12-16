@@ -33,10 +33,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
   <title>Chinese Live Band Bar in Taman Desa, KL · Xianyu 咸鱼酒馆</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" href="assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <style>
 /* Same as Xianyu Play: the top is the app's Tonight (day row, swipeable posters, who's on),
    then the band, the menu pages, Happy Hour and where to find us. White paper, warm
@@ -45,8 +42,8 @@
 :root{--paper:#fff;--mist:#f8f6f5;--ink:#1f1714;--ink-2:#5e544f;--ink-3:#6d625c;--teal:#ff3300;--teal-text:#c22d00;--forest:#1f1714;--forest-deep:#0f0b0a;--line:#eee8e5;--line-strong:#ddd4cf;--r-sm:10px;--r-md:14px;--gutter:20px}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
-body{background:var(--paper);color:var(--ink);font-family:"Instrument Sans","Noto Sans SC",system-ui,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
-[lang="zh"]{font-family:"Noto Sans SC","Instrument Sans",sans-serif}
+body{background:var(--paper);color:var(--ink);font-family:"Instrument Sans","PingFang SC","Noto Sans SC","Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+[lang="zh"]{font-family:"PingFang SC","Noto Sans SC","Noto Sans CJK SC","Microsoft YaHei","Instrument Sans",sans-serif}
 a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
 picture{display:contents}
@@ -75,7 +72,7 @@ picture{display:contents}
 .day small{display:block;font-size:11.5px;color:var(--ink-3)}
 .day b{display:block;font-size:17px;font-weight:600;line-height:1.2;font-variant-numeric:tabular-nums}
 .day i{display:block;width:4px;height:4px;border-radius:50%;margin:2px auto 0;background:transparent}
-.day.past,.day.past small{color:rgba(109,98,92,.55)}
+.day.past,.day.past small{color:#6d625c}.day.past b{font-weight:400}
 .day.today i{background:var(--teal)}
 .day[aria-selected="true"]{background:var(--forest);color:#fff}
 .day[aria-selected="true"] small{color:#fff}
@@ -431,7 +428,11 @@ html.xm .xmas-bar{background:#fff;box-shadow:inset 0 0 0 2px var(--xr)}
         document.addEventListener("DOMContentLoaded", function () { setBook(lastIso); });
         new MutationObserver(function () { setBook(lastIso); }).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
         function show(i) {
-          for (var j = i - 1; j <= i + 1; j++) { var pn = document.getElementById("night-" + j), li = pn && pn.querySelector("img[data-src]"); if (li) { if (li.dataset.srcset) li.srcset = li.dataset.srcset; li.src = li.dataset.src; li.removeAttribute("data-src"); } }
+          // This night's poster first; the nights beside it once it has arrived, so they never share its line.
+          var fill = function (j) { var pn = document.getElementById("night-" + j), li = pn && pn.querySelector("img[data-src]"); if (li) { if (li.dataset.srcset) li.srcset = li.dataset.srcset; li.src = li.dataset.src; li.removeAttribute("data-src"); } };
+          fill(i);
+          var here = document.querySelector("#night-" + i + " a img"), beside = function () { fill(i - 1); fill(i + 1); };
+          if (!here || here.complete) beside(); else { here.addEventListener("load", beside, { once: true }); here.addEventListener("error", beside, { once: true }); }
           if (i === state.sel || !state.nights[i]) return;
           state.sel = i;
           state.tabs.forEach(function (b, j) { b.setAttribute("aria-selected", j === i ? "true" : "false"); b.tabIndex = j === i ? 0 : -1; });
@@ -539,11 +540,11 @@ html.xm .xmas-bar{background:#fff;box-shadow:inset 0 0 0 2px var(--xr)}
               if (n.w && n.h) { img.width = n.w; img.height = n.h; a.style.setProperty("--arn", (n.w / n.h).toFixed(4)); }
               else img.addEventListener("load", function () { if (img.naturalWidth) a.style.setProperty("--arn", (img.naturalWidth / img.naturalHeight).toFixed(4)); });
               if (i === start) img.setAttribute("fetchpriority", "high");
-              img.src = n.posterUrl;
               img.alt = (zh() ? "海报，" + date(n.date) + (n.names ? "：" + n.names : "") : "Poster, " + date(n.date) + (n.names ? ": " + n.names : ""));
               img.decoding = "async";
-              img.loading = Math.abs(i - start) <= 1 ? "eager" : "lazy";
-              if (Math.abs(i - start) > 1) { img.dataset.src = img.src; img.removeAttribute("src"); if (img.srcset) { img.dataset.srcset = img.srcset; img.removeAttribute("srcset"); } img.className = "lazyNight"; }
+              img.loading = i === start ? "eager" : "lazy";
+              img.src = n.posterUrl;
+              if (i !== start) { img.dataset.src = img.src; img.removeAttribute("src"); if (img.srcset) { img.dataset.srcset = img.srcset; img.removeAttribute("srcset"); } img.className = "lazyNight"; }
               a.appendChild(img);
               panel.appendChild(a);
             } else {
@@ -950,7 +951,8 @@ html.xm .xmas-bar{background:#fff;box-shadow:inset 0 0 0 2px var(--xr)}
   <script>
   // English or 中文. The choice is remembered on this phone; the Tonight script redraws on "langchange".
   (function(){var b=document.getElementById("lang"),r=document.documentElement;if(!b)return;
-  function set(z){r.classList.toggle("zh",z);r.lang=z?"zh":"en";b.textContent=z?"EN":"中文";b.lang=z?"en":"zh";b.setAttribute("aria-label",z?"Switch to English":"切换到中文");
+  var T=document.title;
+  function set(z){r.classList.toggle("zh",z);r.lang=z?"zh":"en";document.title=z?"吉隆坡华语现场酒吧 · 每晚现场乐队 · 咸鱼酒馆":T;b.textContent=z?"EN":"中文";b.lang=z?"en":"zh";b.setAttribute("aria-label",z?"Switch to English":"切换到中文");
   [].forEach.call(document.querySelectorAll("[data-zh-label]"),function(e){if(!e.hasAttribute("data-en-label"))e.setAttribute("data-en-label",e.getAttribute("aria-label")||"");e.setAttribute("aria-label",z?e.getAttribute("data-zh-label"):e.getAttribute("data-en-label"));});}
   set(r.classList.contains("zh"));
   b.addEventListener("click",function(){var z=!r.classList.contains("zh");set(z);try{localStorage.setItem("lang",z?"zh":"en");}catch(e){}try{gtag("event","language",{lang:z?"zh":"en"});}catch(e){}document.dispatchEvent(new Event("langchange"));});
