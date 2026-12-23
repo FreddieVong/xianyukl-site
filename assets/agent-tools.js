@@ -28,8 +28,8 @@
     }
   ],
   "special": {
-    "2026-12-24": "Christmas Eve, minimum spend per table: RM400 for up to 4 people, RM600 for up to 6, RM1,200 for 7 to 12. No Early Bird or Happy Hour that night.",
-    "2026-12-31": "New Year's Eve, minimum spend per table: RM400 for up to 4 people, RM600 for up to 6, RM1,200 for 7 to 12. No Early Bird or Happy Hour that night."
+    "2026-12-24": "Christmas Eve, minimum spend per table: RM400 for up to 4 people, RM600 for up to 6, RM800 for 7 or 8 (two tables of 4); more than 8, WhatsApp us. No Early Bird or Happy Hour that night.",
+    "2026-12-31": "New Year's Eve, minimum spend per table: RM400 for up to 4 people, RM600 for up to 6, RM800 for 7 or 8 (two tables of 4); more than 8, WhatsApp us. No Early Bird or Happy Hour that night."
   }
 };
   var mc = (typeof document !== "undefined" && document.modelContext) || (typeof navigator !== "undefined" && navigator.modelContext);
