@@ -36,6 +36,11 @@
 - [food menu (PDF)](https://xianyukl.com/assets/menu/food.pdf)
 - [drinks menu (PDF)](https://xianyukl.com/assets/menu/drinks.pdf)
 
+## For AI assistants
+- Live band line-up for this week, as JSON: https://play.xianyukl.com/api/lineup/this-week
+- To book a table: WhatsApp +60 12-652 2885 with the name, date, time and number of people. The bar replies to confirm. No deposit; tables are held about 15 minutes. Strictly 18+.
+- In a browser that supports WebMCP, this site offers three tools: get_line_up, get_bar_info and prepare_table_booking. They only read or prepare a message; nothing is booked until the guest sends it.
+
 ## Pages
 - [Mandopop live bar KL](https://xianyukl.com/mandopop-live-bar-kl/)
 - [Live music on Old Klang Road](https://xianyukl.com/live-music-old-klang-road/)
