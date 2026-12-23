@@ -179,6 +179,13 @@ html.zh .i-en,html:not(.zh) .i-zh{display:none!important}
 .deals .more{display:inline-flex;align-items:center;min-height:44px;color:var(--teal-text);font-weight:600;font-size:15px;text-decoration:underline;text-underline-offset:3px}
 .bday-go{margin-top:6px}
 .grp-go{display:flex;flex-wrap:wrap;column-gap:20px}
+/* seating plan tile in Groups & events: opens the picture on the company-dinner page (or 中文 home) */
+.seat-tile{display:flex;align-items:center;gap:12px;max-width:320px;margin-top:8px;padding:8px 16px 8px 8px;border:1px solid var(--line-strong);border-radius:var(--r-md);background:var(--paper);color:var(--ink);text-decoration:none}
+.seat-tile img{flex:none;width:48px;height:60px;border-radius:8px;object-fit:cover;background:#140d09}
+.seat-tile b{font-size:17px;font-weight:600}
+.seat-tile i{margin-left:auto;font-style:normal;font-size:22px;line-height:1;font-weight:600;color:var(--teal-text)}
+.seat-tile:hover{border-color:var(--ink-3)}
+
 
 .i-zh,[lang="zh"]{letter-spacing:0}
 h2.sec-label{line-height:1.5;letter-spacing:0;margin-top:0}
@@ -844,7 +851,7 @@ html.xm .xmas-bar{background:#fff;box-shadow:inset 0 0 0 2px var(--xr)}
         <section class="hh groups" id="groups" aria-labelledby="groups-h">
           <h3 id="groups-h"><span class="i-en">Groups &amp; events</span><span class="i-zh" lang="zh">团体与包场</span></h3>
           <p><span class="i-en">Big table? WhatsApp us, no deposit. Whole venue: up to 180 guests, RM15,000 minimum spend, Sunday to Thursday.</span><span class="i-zh" lang="zh">大桌？WhatsApp 我们，不用订金。包场：最多 180 人，最低消费 RM15,000，周日到周四。</span></p>
-          <p class="bday-go grp-go"><a class="more" href="/group-party-taman-desa/"><span class="i-en">Company dinners</span><span class="i-zh" lang="zh">公司聚餐</span></a><a class="more i-en" href="/events/">Private events</a><a class="more i-zh" lang="zh" href="/zh/events/">包场</a></p>
+          <p class="bday-go grp-go"><a class="more" href="/group-party-taman-desa/"><span class="i-en">Company dinners</span><span class="i-zh" lang="zh">公司聚餐</span></a><a class="more i-en" href="/events/">Private events</a><a class="more i-zh" lang="zh" href="/zh/events/">包场</a></p><a class="seat-tile i-en" href="/group-party-taman-desa/#seating"><img src="/assets/seating/seating-plan-thumb.webp" width="48" height="60" alt="" loading="lazy" decoding="async"><b>Seating plan</b><i aria-hidden="true">›</i></a><a class="seat-tile i-zh" lang="zh" href="/zh/#seating"><img src="/assets/seating/seating-plan-thumb.webp" width="48" height="60" alt="" loading="lazy" decoding="async"><b>座位图</b><i aria-hidden="true">›</i></a>
         </section>
         <section class="hh play" id="play" aria-labelledby="play-h">
           <h3 id="play-h"><span class="i-en">Your bill = free drinks</span><span class="i-zh" lang="zh">账单换免费酒水</span></h3>
